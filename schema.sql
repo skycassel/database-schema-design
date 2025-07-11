@@ -25,9 +25,34 @@ INSERT INTO person_interest (person_id, interest_id) VALUES (1, 1), (1, 2), (1,6
 UPDATE person SET age = age + 1 WHERE id IN (1, 6, 8, 14, 12, 18, 5, 4);
 
 DELETE from person_interest WHERE person_id IN (2, 17);
+
 DELETE FROM person WHERE id IN (2, 17);
 
 SELECT firstname, lastname FROM person;
+
+SELECT firstname, lastname, city, state FROM person 
+	JOIN location_table ON person.location_id = location_table.id 
+	WHERE location_id = 1;
+	
+SELECT city, COUNT(person.id) FROM person 
+	JOIN location_table ON person.location_id = location_table.id 
+	GROUP BY location_table.city;
+	
+SELECT title, COUNT(person_id) FROM person_interest 
+	JOIN interest ON person_interest.interest_id = interest.id 
+	GROUP BY interest.title;
+
+SELECT firstname, lastname, city, state, title FROM person_interest AS pi
+	JOIN person ON pi.person_id = person.id
+	JOIN interest ON pi.interest_id = interest.id
+	JOIN location_table ON person.location_id = location_table.id
+	WHERE location_id = 1 AND interest.id = 1;
+
+SELECT CASE
+	WHEN age >= 20 AND age < 30 THEN '20-30'
+	WHEN age >= 30 AND age < 40 THEN '30-40'
+	WHEN age >= 40 AND age <= 50 THEN '40-50'
+END AS age_range, COUNT(*)
+FROM person
+GROUP BY age_range;
 */
---SELECT * from person;
---SELECT firstname, lastname, city, state FROM person, location_table WHERE location_id=1;
